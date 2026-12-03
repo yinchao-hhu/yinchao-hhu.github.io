@@ -16,16 +16,12 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    var savedLanguage = "all";
+    var savedLanguage = "zh";
 
     try {
-      savedLanguage = window.localStorage.getItem("homepage-language") || "all";
+      savedLanguage = window.localStorage.getItem("homepage-language") === "en" ? "en" : "zh";
     } catch (error) {
-      savedLanguage = "all";
-    }
-
-    if (!["all", "zh", "en"].includes(savedLanguage)) {
-      savedLanguage = "all";
+      // Keep the default when local storage is unavailable.
     }
 
     document.querySelectorAll("[data-lang-filter]").forEach(function (button) {
