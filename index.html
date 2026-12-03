@@ -18,25 +18,7 @@
     </a>
 
     <header class="site-header" id="top">
-      <div class="site-bar">
-        <nav class="site-nav" aria-label="站内导航 / Site navigation">
-          <a href="#top"><span data-lang="zh">首页</span><span data-lang="en" lang="en">Home</span></a>
-          <a href="#publications"><span data-lang="zh">论文</span><span data-lang="en" lang="en">Papers</span></a>
-          <a href="#projects"><span data-lang="zh">基金</span><span data-lang="en" lang="en">Grants</span></a>
-          <a href="#teaching"><span data-lang="zh">招生</span><span data-lang="en" lang="en">Students</span></a>
-          <a href="#contact"><span data-lang="zh">联系</span><span data-lang="en" lang="en">Contact</span></a>
-        </nav>
-
-        <div class="language-switch" role="group" aria-label="语言 / Language" hidden>
-          <button type="button" data-lang-filter="all" lang="zh-CN" aria-pressed="true">双语</button>
-          <button type="button" data-lang-filter="zh" lang="zh-CN" aria-pressed="false">中文</button>
-          <button type="button" data-lang-filter="en" lang="en" aria-pressed="false">English</button>
-        </div>
-      </div>
-    </header>
-
-    <main class="site-layout" id="main" tabindex="-1">
-      <header class="profile">
+      <div class="profile">
         <img class="profile-photo" src="assets/img/profile.jpg" width="1200" height="675" alt="尹超 / Chao Yin" />
 
         <div class="profile-details">
@@ -64,7 +46,29 @@
             <a href="https://www.researchgate.net/profile/Chao_Yin26">ResearchGate</a>
           </p>
         </div>
-      </header>
+      </div>
+
+      <div class="site-bar">
+        <nav class="site-nav" aria-label="站内导航 / Site navigation">
+          <a href="#about"><span data-lang="zh">简介</span><span data-lang="en" lang="en">Biography</span></a>
+          <a href="#research"><span data-lang="zh">研究方向</span><span data-lang="en" lang="en">Research</span></a>
+          <a href="#news"><span data-lang="zh">动态</span><span data-lang="en" lang="en">News</span></a>
+          <a href="#publications"><span data-lang="zh">论文</span><span data-lang="en" lang="en">Papers</span></a>
+          <a href="#projects"><span data-lang="zh">基金</span><span data-lang="en" lang="en">Grants</span></a>
+          <a href="#teaching"><span data-lang="zh">招生</span><span data-lang="en" lang="en">Students</span></a>
+          <a href="#personal"><span data-lang="zh">个人爱好</span><span data-lang="en" lang="en">Personal</span></a>
+          <a href="#contact"><span data-lang="zh">联系</span><span data-lang="en" lang="en">Contact</span></a>
+        </nav>
+
+        <div class="language-switch" role="group" aria-label="语言 / Language" hidden>
+          <button type="button" data-lang-filter="all" lang="zh-CN" aria-pressed="true">双语</button>
+          <button type="button" data-lang-filter="zh" lang="zh-CN" aria-pressed="false">中文</button>
+          <button type="button" data-lang-filter="en" lang="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-layout" id="main" tabindex="-1">
 
       <div class="main-content">
         <section class="content-section" id="about" aria-labelledby="about-title">
@@ -96,6 +100,31 @@
             and ADMM-type methods. I study how communication constraints and data heterogeneity affect
             algorithm design and convergence.
           </p>
+        </section>
+
+        <section class="content-section" id="news" aria-labelledby="news-title">
+          <h2 class="section-title" id="news-title">
+            <span data-lang="zh">动态</span>
+            <span data-lang="en" lang="en">News</span>
+          </h2>
+          <ul class="news-list" role="list">
+            <li>
+              <time datetime="2026-12-01">2026-12-01</time>
+              <div>
+                <span data-lang="zh">提交 arXiv 预印本：</span>
+                <span data-lang="en" lang="en">New arXiv submission:</span>
+                <a lang="en" href="https://arxiv.org/abs/2612.01916">Full-Space Last-Iterate Convergence and Residual Taming for Decentralized Stochastic Subgradient Methods</a>
+              </div>
+            </li>
+            <li>
+              <time datetime="2026-11-09">2026-11-09</time>
+              <div>
+                <span data-lang="zh">提交 arXiv 预印本：</span>
+                <span data-lang="en" lang="en">New arXiv submission:</span>
+                <a lang="en" href="https://arxiv.org/abs/2611.11992">Optimal last-iterate rates for the projected decentralized stochastic subgradient method</a>
+              </div>
+            </li>
+          </ul>
         </section>
 
         <section class="content-section" id="publications" aria-labelledby="publications-title">
