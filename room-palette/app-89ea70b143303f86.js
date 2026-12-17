@@ -149,11 +149,12 @@ function options(d){
  }else{
   names=views[r].map(arr=>arr[0])
   const [,ids,ls]=views[r][d.v]
-  if(r===2&&d.v===0){
-   // Each lower-cabinet state pairs the two finishes in the same order.
-   const palette=d.k%2, state=Math.floor(d.k/2)
-   html+=opts('玄关配色',['米白高柜','米白矮柜'],ids.slice(2*state,2*state+2),palette)
-   html+=opts('玄关下柜',['关门看整体','日常收纳','拆板检修'],ids.filter((_,k)=>k%2===palette),state)
+  if(r===2&&ids.length===6){
+   // Each state pairs two drawer layouts or finishes in the same order.
+   const variant=d.k%2, state=Math.floor(d.k/2)
+   const labels=d.v===0?['通长单抽','并排双抽']:['米白高柜','米白矮柜']
+   html+=opts(d.question,labels,ids.slice(2*state,2*state+2),variant)
+   html+=opts('玄关下柜',['关门看整体','日常收纳','拆板检修'],ids.filter((_,k)=>k%2===variant),state)
   }else if(ids.length>1)html+=opts(d.question,ls,ids,d.k,d.material||[])
   else html+=opts('画面',[ls[0]||d.view],[d.id],0)
   if(r===3&&d.v!==2)html+=opts('窗边墙面',['看墙纸','看天鹅绒漆'],[91,92],-1,['fabric','velvet'])
@@ -237,10 +238,10 @@ for(const el of ['rooms','views','config'])$(el).onclick=e=>{
  const id=+b.dataset.id
  if(el==='config'&&$('stage').getBoundingClientRect().top<0&&window.innerWidth<881) $('stage').scrollIntoView({block:'start'})
  if(base&&id===base.id){go(id,selected.id);return}
- if(base?.r===2&&base.v===0&&selected.v===0&&el==='config'){
-  const ids=views[2][0][1], next=database.get(id)
-  const comparingFinishes=Math.floor(selected.k/2)===Math.floor(base.k/2)
-  if(comparingFinishes)go(id,ids[next.k^1])
+ if(base?.r===2&&base.v===selected.v&&views[2][selected.v][1].length===6&&el==='config'){
+  const ids=views[2][selected.v][1], next=database.get(id)
+  const comparingVariants=Math.floor(selected.k/2)===Math.floor(base.k/2)
+  if(comparingVariants)go(id,ids[next.k^1])
   else if(next.k%2!==selected.k%2)go(id,ids[base.k^1])
   else go(id)
   return
