@@ -149,10 +149,15 @@ function options(d){
  }else{
   names=views[r].map(arr=>arr[0])
   const [,ids,ls]=views[r][d.v]
-  if(r===2&&ids.length===6){
-   // Each state pairs two drawer layouts or finishes in the same order.
+  if(r===2 && ids.length===8){
+   // Toggle one option without losing either of the other two.
+   const pair=mask=>[ids[d.k & ~mask],ids[d.k | mask]]
+   html+=opts(d.question,stones,pair(1),d.k&1,smap)
+   html+=opts('抽屉布局',['通长单抽','并排双抽'],pair(2),(d.k>>1)&1)
+   html+=opts('抽屉状态',['合上抽屉','拉开抽屉'],pair(4),d.k>>2)
+  }else if(r===2&&ids.length===6){
    const variant=d.k%2, state=Math.floor(d.k/2)
-   const labels=d.v===0?['通长单抽','并排双抽']:['米白高柜','米白矮柜']
+   const labels=ls.slice(0,2).map(s=>s.split(' · ')[0])
    html+=opts(d.question,labels,ids.slice(2*state,2*state+2),variant)
    html+=opts('玄关下柜',['关门看整体','日常收纳','拆板检修'],ids.filter((_,k)=>k%2===variant),state)
   }else if(ids.length>1)html+=opts(d.question,ls,ids,d.k,d.material||[])
@@ -238,8 +243,10 @@ for(const el of ['rooms','views','config'])$(el).onclick=e=>{
  const id=+b.dataset.id
  if(el==='config'&&$('stage').getBoundingClientRect().top<0&&window.innerWidth<881) $('stage').scrollIntoView({block:'start'})
  if(base&&id===base.id){go(id,selected.id);return}
- if(base?.r===2&&base.v===selected.v&&views[2][selected.v][1].length===6&&el==='config'){
+ if(base?.r===2&&base.v===selected.v&&views[2][selected.v][1].length>=4&&el==='config'){
   const ids=views[2][selected.v][1], next=database.get(id)
+  // Keep the same difference between both pictures while changing a shared setting.
+  if(ids.length===8){go(id,ids[next.k ^ selected.k ^ base.k]);return}
   const comparingVariants=Math.floor(selected.k/2)===Math.floor(base.k/2)
   if(comparingVariants)go(id,ids[next.k^1])
   else if(next.k%2!==selected.k%2)go(id,ids[base.k^1])
